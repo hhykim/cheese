@@ -87,11 +87,11 @@ params = {
 }
 json = get_json(f"{url}/guild/basic", params)
 
-guild_member_count = json["guild_member_count"]
+guild_user_count = json["guild_user_count"]
 
 embed.add_embed_field(
     "길드원",
-    f"{guild_member_count}/200명",
+    f"{guild_user_count}/200명",
     inline=False
 )
 

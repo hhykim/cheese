@@ -38,7 +38,10 @@ webhook = DiscordWebhook(
 
 month, week = 0, 0
 
-yesterday = date.today() - timedelta(1)
+today = date.today()
+today = today - timedelta((today.weekday() - 3) % 7)
+
+yesterday = today - timedelta(1)
 cal = Calendar().monthdayscalendar(yesterday.year, yesterday.month)
 
 for i, v in enumerate(cal):
@@ -79,7 +82,7 @@ json = get_json(f"{url}/guild/id", params)
 oguild_id = json["oguild_id"]
 
 # 길드원 수
-yesterday = (date.today() - timedelta(1)).strftime("%Y-%m-%d")
+yesterday = (today - timedelta(1)).strftime("%Y-%m-%d")
 
 params = {
     "oguild_id": oguild_id,
@@ -96,10 +99,8 @@ embed.add_embed_field(
 )
 
 # 플래그 레이스
-today = date.today().strftime("%Y-%m-%d")
-
 params = {
-    "date": today,
+    "date": today.strftime("%Y-%m-%d"),
     "world_name": world_name,
     "ranking_type": 1,
     "guild_name": guild_name
@@ -107,7 +108,7 @@ params = {
 json = get_json(f"{url}/ranking/guild", params)
 
 snowfields = ["한낮", "석양", "한밤"]
-index = (date.today() - date(2023, 12, 18)).days // 7 % 3
+index = (today - date(2023, 12, 18)).days // 7 % 3
 
 ranking = json["ranking"][0]["ranking"]
 guild_point = json["ranking"][0]["guild_point"]
